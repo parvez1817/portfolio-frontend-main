@@ -8,7 +8,7 @@ import Reveal from '@/components/Reveal';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address'),
+  email: z.string().regex(/^[^\s@]+@gmail\.com$/i, 'Email must end with @gmail.com'),
   message: z.string().min(10, 'Message must be at least 10 characters'),
 });
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -23,14 +23,14 @@ export default function Contact() {
 
   const onSubmit = async (data: ContactFormData) => {
     try {
-      const res = await fetch(`${API_URL}/api/messages`, {
+      const res = await fetch(`${API_URL}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
       if (!res.ok) {
         const payload = await res.json().catch(() => null);
-        throw new Error(payload?.error || 'Failed to send message');
+        throw new Error(payload?.detail || payload?.error || 'Failed to send message');
       }
       toast.success("Message sent successfully! I'll get back to you soon.");
       reset();

@@ -17,6 +17,7 @@ const projects = [
     description:
       'An interactive 3D virtual SOC with six specialist agents for task delegation, vulnerability investigation, code remediation and verification.',
     tags: ['Python', 'LangGraph', 'React', '3D visualization'],
+    repo: 'https://github.com/parvez1817/AI-Security-Team',
   },
   {
     number: '03',
@@ -24,6 +25,7 @@ const projects = [
     description:
       'An agentic nutrition optimizer that reads menus, estimates protein and recommends meals around budget, dietary preferences and allergies.',
     tags: ['FastAPI', 'LangGraph', 'Gemini', 'MongoDB', 'OCR'],
+    repo: 'https://github.com/parvez1817/examNutri',
   },
   {
     number: '04',
@@ -39,6 +41,7 @@ const projects = [
     description:
       'A web-based mechanical component locator that brings component search into one accessible, centralized database.',
     tags: ['Django', 'MySQL', 'Python', 'HTML / CSS'],
+    repo: 'https://github.com/parvez1817/MehcaLocate',
   },
 ];
 
@@ -85,6 +88,16 @@ export default function Projects() {
                       onClick={(e) => e.stopPropagation()}
                     >
                       View live demo <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  ) : project.repo ? (
+                    <a
+                      className="pf-project-open"
+                      href={project.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      View repo <ArrowUpRight aria-hidden="true" />
                     </a>
                   ) : (
                     <span className="pf-project-open">

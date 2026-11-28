@@ -5,7 +5,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-// API URL configuration for development and production
+// In development, use Vite's /api proxy so the browser stays on the frontend
+// origin and avoids cross-origin preflight requests. Production uses the
+// deployed Express API directly.
 export const API_URL = import.meta.env.PROD
   ? "https://portfolio-backend-njrm.onrender.com"
-  : "http://localhost:5000";
+  : "";
